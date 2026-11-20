@@ -13,7 +13,7 @@ RUN mkdir -p dist/config/ && touch dist/config/runtime-config.js
 
 ########### deployment container
 # FROM nginx:stable-alpine
-FROM nginxinc/nginx-unprivileged:stable-alpine
+FROM nginx/nginx-unprivileged:1.31.9
 
 # make sure the router works (pages fall back to the index.html)
 COPY nginx.conf /etc/nginx/conf.d/default.conf
