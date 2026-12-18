@@ -9,15 +9,23 @@ def change_voice(rootdir, wavfilename, speaker_id, timbre_id, emotion, model, lo
     # hard-coded a.t.m.
     # converter = "voice_conversion_models/multilingual/multi-dataset/openvoice_v2"
 	# try the locally available model and don't download over and over again
-    model_dir = rootdir + "/OpenVoice/checkpoints_v2/converter/checkpoint.pth"
+    model_dir = rootdir + "/OpenVoice/checkpoints_v2/converter"
+    ov_checkpoint = model_dir + "/checkpoint.pth"
+    ov_config = model_dir + "/config.json"
     have_cuda = torch.cuda.is_available()
+
+    logger.debug("Try to load local model from path: " + model_dir)
+
+    # this is unlikely to work < coqui release 0.28
     converter = Synthesizer(
-        vc_checkpoint=model_dir,
+        vc_checkpoint=ov_checkpoint,
+        vc_config=ov_config,
         use_cuda=have_cuda)
 	
     device="cuda:0" if have_cuda else "cpu"
     
-    tts = TTS(converter).to(device)
+    tts = TTS().to(device)
+    tts.voice_converter = converter
 
     # handle all special cases for emotions
     if timbre_id == "multi_2025_02_11":
