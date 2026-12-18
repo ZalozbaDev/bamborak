@@ -2,12 +2,20 @@ from TTS.api import TTS
 import os
 import torch
 import sys
+from TTS.utils.synthesizer import Synthesizer
 
 def change_voice(rootdir, wavfilename, speaker_id, timbre_id, emotion, model, logger):
     
     # hard-coded a.t.m.
-    converter = "voice_conversion_models/multilingual/multi-dataset/openvoice_v2"
-    device="cuda:0" if torch.cuda.is_available() else "cpu"
+    # converter = "voice_conversion_models/multilingual/multi-dataset/openvoice_v2"
+	# try the locally available model and don't download over and over again
+    model_dir = rootdir + "/OpenVoice/checkpoints_v2/converter/checkpoint.pth"
+    have_cuda = torch.cuda.is_available()
+    converter = Synthesizer(
+        vc_checkpoint=model_dir,
+        use_cuda=have_cuda)
+	
+    device="cuda:0" if have_cuda else "cpu"
     
     tts = TTS(converter).to(device)
 

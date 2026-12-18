@@ -1,6 +1,6 @@
 #!/bin/bash
 
-mkdir -p backend_data/voice_changer/
+mkdir -p backend_data/voice_changer/OpenVoice/
 
 cp -r voice_changer/* backend_data/voice_changer/
 
@@ -12,6 +12,8 @@ pushd tmp_openvoice
 cat checkpoints_v2_0417.zip0? > checkpoints_v2_0417.zip
 popd
 
-pushd backend_data/voice_changer/
-unzip ../../tmp_openvoice/checkpoints_v2_0417.zip
+pushd backend_data/voice_changer/OpenVoice/
+unzip ../../../tmp_openvoice/checkpoints_v2_0417.zip
 popd
+
+ls -lR backend_data/
